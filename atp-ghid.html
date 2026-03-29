@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATP - Ghid Vizual de Invatare</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --bg-soft: #111833;
+        --panel: rgba(18, 24, 49, 0.9);
+        --panel-2: rgba(24, 31, 61, 0.95);
+        --text: #edf2ff;
+        --muted: #a9b4d0;
+        --line: rgba(144, 163, 255, 0.22);
+        --accent: #7c9cff;
+        --accent-2: #73e0ff;
+        --green: #46d39a;
+        --yellow: #ffca6b;
+        --red: #ff7d93;
+        --purple: #c087ff;
+        --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, Arial, Helvetica, sans-serif;
+        background:
+          radial-gradient(circle at top right, rgba(124, 156, 255, 0.22), transparent 30%),
+          radial-gradient(circle at top left, rgba(115, 224, 255, 0.12), transparent 26%),
+          linear-gradient(180deg, #09101e 0%, #0b1020 100%);
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .layout {
+        width: min(1500px, calc(100vw - 32px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 0 40px;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 20px;
+        align-self: start;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 20px;
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        margin-bottom: 18px;
+      }
+
+      .brand .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+        margin-bottom: 8px;
+      }
+
+      .brand h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        line-height: 1.05;
+      }
+
+      .brand p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .progress-card {
+        background: linear-gradient(135deg, rgba(124, 156, 255, 0.18), rgba(115, 224, 255, 0.1));
+        border: 1px solid rgba(124, 156, 255, 0.25);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 18px;
+      }
+
+      .progress-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .progress-top strong {
+        font-size: 14px;
+      }
+
+      .progress-top span {
+        color: var(--accent-2);
+        font-weight: 700;
+      }
+
+      .progress-bar {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width 0.25s ease;
+      }
+
+      .nav {
+        display: grid;
+        gap: 8px;
+      }
+
+      .nav a {
+        padding: 10px 12px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 14px;
+        border: 1px solid transparent;
+        transition: 0.2s ease;
+      }
+
+      .nav a:hover,
+      .nav a.active {
+        color: var(--text);
+        background: rgba(124, 156, 255, 0.12);
+        border-color: rgba(124, 156, 255, 0.24);
+      }
+
+      .sidebar-note {
+        margin-top: 18px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 14px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .content {
+        display: grid;
+        gap: 24px;
+      }
+
+      .hero,
+      .section,
+      .quiz,
+      .checklist {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 26px;
+        backdrop-filter: blur(14px);
+      }
+
+      .hero {
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: -120px -80px auto auto;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(circle, rgba(124, 156, 255, 0.22), transparent 70%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 24px;
+      }
+
+      .eyebrow {
+        color: var(--accent-2);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .hero h2 {
+        margin: 10px 0 14px;
+        font-size: clamp(34px, 5vw, 52px);
+        line-height: 1.02;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 720px;
+        font-size: 16px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), #5ed3ff);
+        color: #08101d;
+      }
+
+      .btn.secondary {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        border-color: var(--line);
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 12px;
+      }
+
+      .mini-card {
+        background: linear-gradient(135deg, rgba(124, 156, 255, 0.12), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(124, 156, 255, 0.18);
+        border-radius: 18px;
+        padding: 16px;
+      }
+
+      .mini-card strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .mini-card p {
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: start;
+        margin-bottom: 22px;
+      }
+
+      .section-header h3 {
+        margin: 6px 0 0;
+        font-size: 30px;
+      }
+
+      .section-header p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        max-width: 780px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(124, 156, 255, 0.12);
+        color: var(--accent-2);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+
+      .card h4,
+      .card h5 {
+        margin: 0 0 10px;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+      }
+
+      .card ul {
+        padding-left: 18px;
+        margin: 10px 0 0;
+      }
+
+      .pill-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 13px;
+      }
+
+      .highlight {
+        margin: 16px 0 0;
+        background: linear-gradient(135deg, rgba(124, 156, 255, 0.12), rgba(115, 224, 255, 0.06));
+        border-left: 4px solid var(--accent);
+        border-radius: 0 16px 16px 0;
+        padding: 14px 16px;
+      }
+
+      .tip {
+        margin: 16px 0 0;
+        background: rgba(70, 211, 154, 0.08);
+        border-left: 4px solid var(--green);
+        border-radius: 0 16px 16px 0;
+        padding: 14px 16px;
+      }
+
+      .warn {
+        margin: 16px 0 0;
+        background: rgba(255, 202, 107, 0.08);
+        border-left: 4px solid var(--yellow);
+        border-radius: 0 16px 16px 0;
+        padding: 14px 16px;
+      }
+
+      .danger {
+        margin: 16px 0 0;
+        background: rgba(255, 125, 147, 0.08);
+        border-left: 4px solid var(--red);
+        border-radius: 0 16px 16px 0;
+        padding: 14px 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+      }
+
+      .table-wrap {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow-x: auto;
+        background: var(--panel-2);
+      }
+
+      th,
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: rgba(124, 156, 255, 0.08);
+        color: var(--accent-2);
+      }
+
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: "SFMono-Regular", Consolas, Monaco, monospace;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .code {
+        background: #0a1123;
+        border: 1px solid rgba(124, 156, 255, 0.2);
+        border-radius: 16px;
+        padding: 18px;
+      }
+
+      .code-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .dots span:nth-child(1) { background: #ff5f56; }
+      .dots span:nth-child(2) { background: #ffbd2e; }
+      .dots span:nth-child(3) { background: #27c93f; }
+
+      .accordion {
+        display: grid;
+        gap: 12px;
+      }
+
+      details {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-weight: 700;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details .details-body {
+        padding: 0 18px 18px;
+        color: var(--muted);
+      }
+
+      .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .memory-card {
+        padding: 16px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(124, 156, 255, 0.07), rgba(255, 255, 255, 0.03));
+      }
+
+      .memory-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--accent-2);
+      }
+
+      .call-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .stack-item {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+
+      .stack-item small {
+        color: var(--accent-2);
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .quiz-item {
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        border-radius: 16px;
+        padding: 18px;
+      }
+
+      .quiz-item h4 {
+        margin-top: 0;
+      }
+
+      .answer {
+        display: none;
+        margin-top: 12px;
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(70, 211, 154, 0.08);
+        border: 1px solid rgba(70, 211, 154, 0.25);
+      }
+
+      .quiz-item.open .answer {
+        display: block;
+      }
+
+      .flashcards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .flashcard {
+        background: linear-gradient(145deg, rgba(124, 156, 255, 0.08), rgba(255, 255, 255, 0.03));
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .flashcard h4 {
+        margin-top: 0;
+      }
+
+      .flashcard-answer {
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--muted);
+      }
+
+      .flashcard.open .flashcard-answer {
+        display: block;
+      }
+
+      .exercise-step {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .share-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .share-item {
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+      }
+
+      .share-item strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .checklist-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .check {
+        display: flex;
+        gap: 12px;
+        align-items: start;
+        padding: 14px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .check input {
+        margin-top: 3px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .check strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .floating-top {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #08101d;
+        border: none;
+        font-size: 20px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: static;
+        }
+
+        .hero-grid,
+        .grid-3,
+        .grid-4,
+        .grid-2,
+        .memory-grid,
+        .flashcards-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .layout {
+          width: min(100vw - 20px, 1500px);
+          padding-top: 12px;
+        }
+
+        .hero,
+        .section,
+        .quiz,
+        .checklist,
+        .sidebar {
+          padding: 18px;
+          border-radius: 18px;
+        }
+
+        .hero h2,
+        .section-header h3 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="eyebrow">ATP study mode</span>
+          <h1>Ghid vizual pentru test</h1>
+          <p>
+            Materia este pusa schematic, cu explicatii simple, exemple in C si idei de tinut minte.
+          </p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <strong>Parcurs invatare</strong>
+            <span id="progressLabel">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <a href="#overview">0. Harta cursului</a>
+          <a href="#c1">1. Fisiere in C</a>
+          <a href="#c2">2. Fisiere binare secventiale</a>
+          <a href="#c3">3. Organizare relativa</a>
+          <a href="#c4">4. Organizare indexata</a>
+          <a href="#c5">5. Recursivitate</a>
+          <a href="#c6">6. Divide et Impera</a>
+          <a href="#c7">7. Sortari si complexitate</a>
+          <a href="#flashcards">8. Flashcards</a>
+          <a href="#exercitii">9. Exercitii rezolvate</a>
+          <a href="#quiz">10. Intrebari rapide</a>
+          <a href="#share">11. Cum il distribui</a>
+          <a href="#checklist">12. Ce invat pana marti</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <strong>Cum il folosesti:</strong><br />
+          1. Parcurgi pe rand sectiunile.<br />
+          2. Bifezi la final ce ai inteles.<br />
+          3. Inainte de test, revii doar la sectiunile colorate cu rosu/galben.
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="hero" id="overview">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow">Algoritmi si tehnici de programare</span>
+              <h2>Totul intr-un singur HTML, clar, vizual si usor de repetat</h2>
+              <p>
+                Aici ai esentialul din cursurile pana la Divide et Impera inclusiv: ce inseamna fiecare notiune,
+                cum arata in C, cand se foloseste si cum o retii mai usor. Am pus accent pe ce poti spune la test
+                si pe ce poti scrie in cod fara sa te blochezi.
+              </p>
+              <div class="hero-actions">
+                <a class="btn primary" href="#c1">Incepe cu Cursul 1</a>
+                <a class="btn secondary" href="#checklist">Vezi planul de invatare</a>
+              </div>
+            </div>
+
+            <div class="hero-side">
+              <div class="mini-card">
+                <strong>Ce contine</strong>
+                <p>Explicatii simple, functii C, tabele de memorare, exemple, capcane frecvente si mini-test.</p>
+              </div>
+              <div class="mini-card">
+                <strong>Ce sa retii in special</strong>
+                <p>Declararea functiilor, modurile de deschidere, diferenta text vs binar, recursivitatea si modelul Divide et Impera.</p>
+              </div>
+              <div class="mini-card">
+                <strong>Regula de aur</strong>
+                <p>Daca poti raspunde la intrebarile: <em>ce face</em>, <em>cum se declara</em>, <em>ce primeste</em>, <em>ce returneaza</em>, esti pe drumul bun.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="c1">
+          <div class="section-header">
+            <div>
+              <span class="tag">Curs 1</span>
+              <h3>Fisiere in C</h3>
+              <p>
+                Aici inveti fundatia: ce este un fisier, diferenta dintre fisiere text si binare, cum se deschide,
+                cum se inchide si cum citesti/scrii date.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h4>Ce este un fisier?</h4>
+              <p>
+                Logic: o colectie de date omogene numite <strong>articole</strong>.<br />
+                Fizic: un sir de octeti stocat pe disc.
+              </p>
+              <div class="highlight">
+                Gandire scurta: <strong>variabilele</strong> stau in memorie temporar, <strong>fisierele</strong> pastreaza datele dupa inchiderea programului.
+              </div>
+            </article>
+
+            <article class="card">
+              <h4>Text vs binar</h4>
+              <ul>
+                <li><strong>Text</strong>: usor de vazut intr-un editor, foloseste conversie ASCII.</li>
+                <li><strong>Binar</strong>: rapid si compact, dar nu se citeste direct cu ochiul.</li>
+              </ul>
+              <div class="tip">
+                La test: text = rapoarte/listari, binar = prelucrare eficienta a inregistrarilor.
+              </div>
+            </article>
+
+            <article class="card">
+              <h4>Declararea unui fisier</h4>
+              <div class="code">
+                <div class="code-header"><span>declarare</span><span class="dots"><span></span><span></span><span></span></span></div>
+                <pre>FILE *f;</pre>
+              </div>
+              <p>
+                <strong>FILE</strong> este un tip predefinit in C. Variabila <strong>f</strong> este un pointer catre fisierul deschis.
+              </p>
+            </article>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 18px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mod</th>
+                  <th>Ce face</th>
+                  <th>Daca fisierul exista</th>
+                  <th>Daca nu exista</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>"r"</strong></td><td>citire</td><td>il deschide</td><td>eroare</td></tr>
+                <tr><td><strong>"w"</strong></td><td>scriere</td><td>sterge continutul</td><td>creeaza fisier nou</td></tr>
+                <tr><td><strong>"a"</strong></td><td>adaugare la final</td><td>scrie la sfarsit</td><td>creeaza fisier nou</td></tr>
+                <tr><td><strong>"rb"</strong></td><td>citire binara</td><td>il deschide</td><td>eroare</td></tr>
+                <tr><td><strong>"wb"</strong></td><td>scriere binara</td><td>sterge continutul</td><td>creeaza fisier nou</td></tr>
+                <tr><td><strong>"r+b"</strong></td><td>citire + scriere binara</td><td>il deschide</td><td>eroare</td></tr>
+                <tr><td><strong>"w+b"</strong></td><td>citire + scriere binara</td><td>reseteaza fisierul</td><td>creeaza fisier nou</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="accordion" style="margin-top: 18px;">
+            <details open>
+              <summary>fopen - cum deschizi fisierul <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <div class="code-header"><span>sintaxa</span><span>retine: f-open = file open</span></div>
+                  <pre>FILE *fopen(const char *nume_extern, const char *mod);</pre>
+                </div>
+                <ul>
+                  <li><strong>nume_extern</strong> = numele fisierului, de ex. "date.txt"</li>
+                  <li><strong>mod</strong> = cum il deschizi: "r", "w", "a", "rb", ...</li>
+                  <li>Returneaza <strong>pointer la FILE</strong> sau <strong>NULL</strong> daca a esuat.</li>
+                </ul>
+                <div class="code" style="margin-top: 12px;">
+                  <pre>FILE *f;
+f = fopen("vector.txt", "r");
+if (!f)
+    printf("fisierul nu poate fi deschis\n");</pre>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>fclose - cum inchizi fisierul <span>+</span></summary>
+              <div class="details-body">
+                <div class="code"><pre>int fclose(FILE *f);</pre></div>
+                <p>
+                  Inchide fisierul si elibereaza resursele asociate. Dupa <strong>fclose</strong>, nu mai ai voie sa citesti/scrii cu acel pointer.
+                </p>
+                <div class="tip">Retine simplu: ai deschis cu <strong>fopen</strong>, inchizi cu <strong>fclose</strong>.</div>
+              </div>
+            </details>
+
+            <details>
+              <summary>fprintf si fscanf - text formatat <span>+</span></summary>
+              <div class="details-body">
+                <div class="grid-2">
+                  <div class="code"><pre>int fprintf(FILE *f, const char *format, ...);</pre></div>
+                  <div class="code"><pre>int fscanf(FILE *f, const char *format, ...);</pre></div>
+                </div>
+                <ul>
+                  <li><strong>fprintf</strong> = ca printf, dar scrie in fisier.</li>
+                  <li><strong>fscanf</strong> = ca scanf, dar citeste din fisier.</li>
+                </ul>
+                <div class="code" style="margin-top: 12px;">
+                  <pre>fprintf(f, "%d %s %.2f\n", cod, nume, pret);
+fscanf(f, "%d %s %f", &cod, nume, &pret);</pre>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>fread si fwrite - binar, fara conversie <span>+</span></summary>
+              <div class="details-body">
+                <div class="grid-2">
+                  <div class="code"><pre>size_t fread(void *ptr, size_t dim, size_t n, FILE *f);</pre></div>
+                  <div class="code"><pre>size_t fwrite(const void *ptr, size_t dim, size_t n, FILE *f);</pre></div>
+                </div>
+                <p>
+                  Aceste functii lucreaza direct cu octetii din memorie. Sunt potrivite pentru structuri si fisiere binare.
+                </p>
+                <div class="code" style="margin-top: 12px;">
+                  <pre>struct Student { int cod; char nume[30]; float media; } s;
+
+fwrite(&s, sizeof(s), 1, f);
+fread(&s, sizeof(s), 1, f);</pre>
+                </div>
+                <div class="warn">
+                  Foarte important: la <strong>fread/fwrite</strong> se foloseste aproape mereu <strong>sizeof(articol)</strong> si numarul de articole.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>fseek, ftell, rewind, feof - pozitie si sfarsit de fisier <span>+</span></summary>
+              <div class="details-body">
+                <div class="grid-2">
+                  <div class="code"><pre>int fseek(FILE *f, long deplasare, int origine);</pre></div>
+                  <div class="code"><pre>long ftell(FILE *f);
+void rewind(FILE *f);
+int feof(FILE *f);</pre></div>
+                </div>
+                <ul>
+                  <li><strong>fseek</strong> muta pozitia curenta in fisier.</li>
+                  <li><strong>ftell</strong> spune unde esti in fisier.</li>
+                  <li><strong>rewind</strong> te duce la inceput.</li>
+                  <li><strong>feof</strong> verifica daca ai ajuns la final.</li>
+                </ul>
+                <div class="code" style="margin-top: 12px;">
+                  <pre>fseek(f, 0, SEEK_SET);   /* la inceput */
+rewind(f);              /* tot la inceput */
+poz = ftell(f);</pre>
+                </div>
+                <div class="danger">
+                  In practica, e mai sigur sa verifici rezultatul lui <strong>fscanf/fread</strong> decat sa te bazezi doar pe <strong>feof</strong> inainte de citire.
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="grid-2" style="margin-top: 18px;">
+            <article class="card">
+              <h4>Exemplu clasic - scriere in fisier text</h4>
+              <div class="code">
+                <div class="code-header"><span>creare fisier text</span><span>stdin conduce introducerea</span></div>
+                <pre>#define _CRT_SECURE_NO_WARNINGS
+#include &lt;stdio.h&gt;
+
+void scriere_vector(char *nume) {
+    FILE *f;
+    float x;
+
+    f = fopen(nume, "w");
+    if (!f) printf("nu se poate\n");
+    else {
+        printf("x=");
+        scanf("%f", &x);
+        while (!feof(stdin)) {
+            fprintf(f, "%4.2f\n", x);
+            printf("x=");
+            scanf("%f", &x);
+        }
+        fclose(f);
+    }
+}</pre>
+              </div>
+            </article>
+
+            <article class="card">
+              <h4>Exemplu clasic - citire din fisier text</h4>
+              <div class="code">
+                <div class="code-header"><span>preluare vector</span><span>fisier existent</span></div>
+                <pre>void preluare_vector(char *nume, float v[], int *n) {
+    float x;
+    FILE *f;
+
+    f = fopen(nume, "r");
+    if (f) {
+        *n = 0;
+        fscanf(f, "%f", &x);
+        while (!feof(f)) {
+            v[(*n)++] = x;
+            fscanf(f, "%f", &x);
+        }
+        fclose(f);
+    }
+}</pre>
+              </div>
+            </article>
+          </div>
+
+          <div class="memory-grid" style="margin-top: 18px;">
+            <div class="memory-card">
+              <strong>Cum retii mai usor functiile</strong>
+              fopen = open, fclose = close, fprintf = print in file, fscanf = scan from file, fread = read binary, fwrite = write binary.
+            </div>
+            <div class="memory-card">
+              <strong>Formula mentala pentru orice functie</strong>
+              1. Ce primeste? 2. Ce face? 3. Ce returneaza? 4. Ce verific dupa apel?
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="c2">
+          <div class="section-header">
+            <div>
+              <span class="tag">Curs 2</span>
+              <h3>Fisiere binare organizate secvential</h3>
+              <p>
+                Fisierul contine articole unul dupa altul, in ordinea in care au fost adaugate. Accesul natural este secvential.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h4>Ideea principala</h4>
+              <p>
+                Articolele se citesc/scriu pe rand. Pentru a gasi un articol, de multe ori trebuie sa parcurgi fisierul de la inceput pana il gasesti.
+              </p>
+            </article>
+
+            <article class="card">
+              <h4>Operatii de baza</h4>
+              <ul>
+                <li>creare cu populare</li>
+                <li>consultare unui articol</li>
+                <li>consultare cu selectie</li>
+                <li>consultare integrala</li>
+                <li>adaugare</li>
+                <li>modificare</li>
+                <li>stergere simulata</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h4>Ce inseamna "consultare"?</h4>
+              <p>
+                Doar citesti informatia. Nu schimbi fisierul. Exemplu: afisezi studentii unei grupe sau media unui student cu CNP dat.
+              </p>
+            </article>
+          </div>
+
+          <div class="highlight">
+            Schema tipica: <strong>deschizi fisierul</strong> -> <strong>citesti articolul</strong> -> <strong>verifici conditia</strong> ->
+            <strong>prelucrezi</strong> -> <strong>citesti urmatorul articol</strong> -> <strong>inchizi fisierul</strong>.
+          </div>
+
+          <div class="accordion" style="margin-top: 18px;">
+            <details open>
+              <summary>Creare si populare <span>+</span></summary>
+              <div class="details-body">
+                <p>
+                  Creezi fisierul cu <strong>"wb"</strong> sau <strong>"w+b"</strong>. Citesti articolele de la tastatura si le scrii cu <strong>fwrite</strong>.
+                </p>
+                <div class="code">
+                  <pre>struct Produs {
+    int cod;
+    char nume[30];
+    int cantitate;
+    float pret;
+};
+
+FILE *f = fopen("prod.dat", "wb");
+while (mai_am_date) {
+    fwrite(&p, sizeof(p), 1, f);
+}
+fclose(f);</pre>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Consultare - un articol <span>+</span></summary>
+              <div class="details-body">
+                <p>
+                  Vrei sa gasesti un singur articol dupa o cheie. Parcurgi secvential pana il gasesti.
+                </p>
+                <div class="code">
+                  <pre>f = fopen("prod.dat", "rb");
+while (fread(&p, sizeof(p), 1, f) == 1) {
+    if (p.cod == cod_cautat) {
+        printf("%s %d %.2f\n", p.nume, p.cantitate, p.pret);
+        break;
+    }
+}
+fclose(f);</pre>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Modificare - un articol <span>+</span></summary>
+              <div class="details-body">
+                <p>
+                  Gasesti articolul, il modifici in memorie, apoi te intorci inapoi cu <strong>fseek</strong> si il rescrii.
+                </p>
+                <div class="code">
+                  <pre>f = fopen("prod.dat", "r+b");
+while (fread(&p, sizeof(p), 1, f) == 1) {
+    if (p.cod == cod_cautat) {
+        p.pret = pret_nou;
+        fseek(f, -(long)sizeof(p), SEEK_CUR);
+        fwrite(&p, sizeof(p), 1, f);
+        break;
+    }
+}
+fclose(f);</pre>
+                </div>
+                <div class="tip">Retine: dupa ce ai citit articolul, cursorul este dupa el. Ca sa rescrii acelasi articol, te intorci cu minus sizeof(articol).</div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Stergere - de ce se spune "simulare"? <span>+</span></summary>
+              <div class="details-body">
+                <p>
+                  In fisier secvential simplu, stergerea fizica a unui articol din mijloc nu este definita simplu. De aceea se copiaza toate articolele valide intr-un fisier nou.
+                </p>
+                <div class="code">
+                  <pre>f = fopen("vechi.dat", "rb");
+g = fopen("nou.dat", "wb");
+
+while (fread(&p, sizeof(p), 1, f) == 1) {
+    if (p.cod != cod_de_sters)
+        fwrite(&p, sizeof(p), 1, g);
+}
+
+fclose(f);
+fclose(g);
+remove("vechi.dat");
+rename("nou.dat", "vechi.dat");</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="warn">
+            Pentru test, tine minte clar diferenta: <strong>consultare</strong> nu schimba fisierul, <strong>modificare</strong> rescrie articolul,
+            <strong>stergere simulata</strong> inseamna copiere in alt fisier.
+          </div>
+        </section>
+
+        <section class="section" id="c3">
+          <div class="section-header">
+            <div>
+              <span class="tag">Curs 3</span>
+              <h3>Fisiere binare organizate relativ</h3>
+              <p>
+                Organizarea relativa inseamna ca fiecare articol este gasit direct dupa o cheie numerica transformata in numar relativ.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h4>Ideea centrala</h4>
+              <p>
+                Cheia relativa indica <strong>pozitia</strong> articolului in fisier. Daca domeniul cheilor incepe cu 1001,
+                atunci pentru cheia 1001 ai nr. relativ 0, pentru 1002 ai nr. relativ 1 si asa mai departe.
+              </p>
+              <div class="code" style="margin-top: 12px;">
+                <pre>nr_relativ = cheie - valoare_inceput_domeniu;</pre>
+              </div>
+            </article>
+
+            <article class="card">
+              <h4>Indicatorul de stare</h4>
+              <p>
+                Pentru ca pot exista pozitii goale sau sterse, fiecare articol are un camp suplimentar:
+              </p>
+              <div class="pill-row">
+                <span class="pill">stare = 1 -> articol valid</span>
+                <span class="pill">stare = 0 -> spatiu liber / sters</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="code" style="margin-top: 18px;">
+            <div class="code-header"><span>structura tipica</span><span>organizare relativa</span></div>
+            <pre>struct Produs {
+    int stare;
+    int cod;
+    char nume[30];
+    int cantitate;
+    float pret;
+};</pre>
+          </div>
+
+          <div class="accordion" style="margin-top: 18px;">
+            <details open>
+              <summary>Cum ajungi direct la articol? <span>+</span></summary>
+              <div class="details-body">
+                <p>
+                  Dupa ce calculezi numarul relativ, folosesti <strong>fseek</strong> ca sa sari direct la pozitia corecta in fisier.
+                </p>
+                <div class="code">
+                  <pre>int nr = cod - 1001;
+fseek(f, nr * (long)sizeof(struct Produs), SEEK_SET);
+fread(&p, sizeof(p), 1, f);</pre>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Ce verificari trebuie facute? <span>+</span></summary>
+              <div class="details-body">
+                <ul>
+                  <li>cheia este in domeniul permis?</li>
+                  <li>pozitia exista in fisier?</li>
+                  <li>articolul este valid? adica <strong>stare == 1</strong>?</li>
+                </ul>
+                <div class="warn">Daca nu verifici starea, poti considera valid un articol deja sters.</div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Ce operatii se fac usor aici? <span>+</span></summary>
+              <div class="details-body">
+                <ul>
+                  <li><strong>cautare dupa cheie</strong> - foarte rapid, acces direct</li>
+                  <li><strong>modificare</strong> - citesti direct articolul, il schimbi, il rescrii</li>
+                  <li><strong>stergere</strong> - de obicei setezi stare = 0</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="tip">
+            Formula de retinut pentru cursul 3: <strong>cheie -> numar relativ -> fseek -> verifica stare -> prelucreaza</strong>.
+          </div>
+        </section>
+
+        <section class="section" id="c4">
+          <div class="section-header">
+            <div>
+              <span class="tag">Curs 4</span>
+              <h3>Fisiere organizate indexat</h3>
+              <p>
+                Aici nu mai ai doar un singur fisier. Ai o pereche: un fisier de date si un fisier index care spune unde este fiecare articol.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h4>Structura logica</h4>
+              <ul>
+                <li><strong>fisier de date</strong> - articolele reale</li>
+                <li><strong>fisier index</strong> - cheia + pozitia articolului</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h4>Avantaj</h4>
+              <p>
+                Cauti intai cheia in index, afli pozitia articolului in fisierul de date, apoi mergi direct acolo.
+              </p>
+            </article>
+
+            <article class="card">
+              <h4>Tipuri de acces</h4>
+              <ul>
+                <li>secvential - in ordinea cheilor</li>
+                <li>direct - dupa o cheie exacta</li>
+                <li>mixt - parcurgere partiala, domeniu de chei</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="code" style="margin-top: 18px;">
+            <div class="code-header"><span>exemplu de articol index</span><span>cheie + pozitie</span></div>
+            <pre>struct IndexArt {
+    char cheie[20];
+    long pozitie;
+    int stare;
+};</pre>
+          </div>
+
+          <div class="accordion" style="margin-top: 18px;">
+            <details open>
+              <summary>Consultare in acces direct <span>+</span></summary>
+              <div class="details-body">
+                <ol>
+                  <li>cauti cheia in fisierul index</li>
+                  <li>iei campul <strong>pozitie</strong></li>
+                  <li>mergi in fisierul de date la acea pozitie</li>
+                  <li>citesti articolul real</li>
+                </ol>
+                <div class="highlight">Retine imaginea asta: <strong>indexul este harta</strong>, fisierul de date este teritoriul.</div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Adaugare si modificare <span>+</span></summary>
+              <div class="details-body">
+                <ul>
+                  <li>la adaugare: scrii articolul in fisierul de date si adaugi/actualizezi articolul corespunzator in index</li>
+                  <li>la modificare: folosesti indexul ca sa ajungi rapid la articolul din date</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>De ce se sorteaza indexul? <span>+</span></summary>
+              <div class="details-body">
+                <p>
+                  Pentru ca accesul dupa cheie sa fie mai rapid si pentru ca parcurgerea secventiala sa dea articolele in ordinea cheilor.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="memory-grid" style="margin-top: 18px;">
+            <div class="memory-card">
+              <strong>Cuvant cheie</strong>
+              <span>Index = tabel de cautare.</span>
+            </div>
+            <div class="memory-card">
+              <strong>Model de raspuns la test</strong>
+              <span>Fisierul indexat este compus din fisier index si fisier de date; indexul retine cheia si pozitia articolului din fisierul de date.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="c5">
+          <div class="section-header">
+            <div>
+              <span class="tag">Curs 5A</span>
+              <h3>Recursivitate</h3>
+              <p>
+                Recursivitatea inseamna ca o functie se autoapeleaza. Ca sa functioneze corect, trebuie sa aiba mereu un caz de baza si un apel pe o problema mai mica.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h4>Structura obligatorie</h4>
+              <div class="code">
+                <pre>tip functie(parametri) {
+    if (conditie_de_oprire)
+        return valoare_de_baza;
+
+    return expresie_cu_functia_apelata_pe_o_problema_mai_mica;
+}</pre>
+              </div>
+            </article>
+
+            <article class="card">
+              <h4>Ce trebuie sa verifici mereu</h4>
+              <ul>
+                <li>ai <strong>conditie de oprire</strong>?</li>
+                <li>la fiecare apel problema devine <strong>mai mica</strong>?</li>
+                <li>functie returneaza ceva clar?</li>
+              </ul>
+              <div class="danger">Fara conditie de oprire, functia intra in apeluri infinite.</div>
+            </article>
+          </div>
+
+          <div class="accordion" style="margin-top: 18px;">
+            <details open>
+              <summary>Exemplu 1 - factorial <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <div class="code-header"><span>n! = n * (n-1)!</span><span>0! = 1</span></div>
+                  <pre>long fact(unsigned n) {
+    if (n == 0) return 1;
+    return n * fact(n - 1);
+}</pre>
+                </div>
+                <div class="call-stack" style="margin-top: 14px;">
+                  <div class="stack-item"><small>apel 1</small>fact(4) = 4 * fact(3)</div>
+                  <div class="stack-item"><small>apel 2</small>fact(3) = 3 * fact(2)</div>
+                  <div class="stack-item"><small>apel 3</small>fact(2) = 2 * fact(1)</div>
+                  <div class="stack-item"><small>apel 4</small>fact(1) = 1 * fact(0)</div>
+                  <div class="stack-item"><small>baza</small>fact(0) = 1</div>
+                </div>
+                <div class="tip">Memorezi simplu: factorial = inmultesti n cu factorialul numarului precedent.</div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Exemplu 2 - suma elementelor unui vector <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <pre>float suma(float v[], int n) {
+    if (n == 0) return 0;
+    return v[n - 1] + suma(v, n - 1);
+}</pre>
+                </div>
+                <p>
+                  Citire mentala: suma primelor n elemente = ultimul element + suma primelor n-1 elemente.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Exemplu 3 - combinari <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <pre>long comb(unsigned n, unsigned k) {
+    if (k > n) return 0;
+    if (k == 0 || k == n) return 1;
+    return comb(n - 1, k) + comb(n - 1, k - 1);
+}</pre>
+                </div>
+                <div class="warn">
+                  Aici ai recursivitate multipla: functia se apeleaza de doua ori. De aceea poate deveni mai lenta.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Exemplu 4 - cautare secventiala recursiva <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <pre>int cauta(float *v, int i, int n, float k) {
+    if (i == n) return -1;
+    if (v[i] == k) return i;
+    return cauta(v, i + 1, n, k);
+}</pre>
+                </div>
+                <p>
+                  Raspuns simplu pentru test: functia verifica elementul curent; daca nu este valoarea cautata, continua cu pozitia urmatoare.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 18px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Problema</th>
+                  <th>Caz de baza</th>
+                  <th>Formula recursiva</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>factorial</td><td>n == 0 -> 1</td><td>n * fact(n - 1)</td></tr>
+                <tr><td>suma vector</td><td>n == 0 -> 0</td><td>v[n - 1] + suma(v, n - 1)</td></tr>
+                <tr><td>combinari</td><td>k == 0 sau k == n -> 1</td><td>comb(n - 1, k) + comb(n - 1, k - 1)</td></tr>
+                <tr><td>cautare secventiala</td><td>i == n -> -1</td><td>cauta(v, i + 1, n, k)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="c6">
+          <div class="section-header">
+            <div>
+              <span class="tag">Curs 5B</span>
+              <h3>Divide et Impera</h3>
+              <p>
+                Metoda spune asa: imparti problema in subprobleme mai mici, le rezolvi separat, apoi combini rezultatele.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h4>Pasul 1 - Divide</h4>
+              <p>Descompui problema in 2 sau mai multe subprobleme mai simple.</p>
+            </article>
+            <article class="card">
+              <h4>Pasul 2 - Impera</h4>
+              <p>Rezolvi fiecare subproblema in acelasi mod, de obicei recursiv.</p>
+            </article>
+            <article class="card">
+              <h4>Pasul 3 - Combina</h4>
+              <p>Asamblezi solutiile subproblemelor pentru a obtine solutia finala.</p>
+            </article>
+          </div>
+
+          <div class="highlight">
+            Model matematic de retinut: daca problema este suficient de mica, o rezolvi direct; altfel o imparti,
+            rezolvi subproblemele si combini rezultatele.
+          </div>
+
+          <div class="accordion" style="margin-top: 18px;">
+            <details open>
+              <summary>Exemplu - maximul dintr-un vector <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <pre>float maxim(float v[], int li, int ls) {
+    int m;
+    float a, b;
+
+    if (li == ls) return v[li];
+
+    m = (li + ls) / 2;
+    a = maxim(v, li, m);
+    b = maxim(v, m + 1, ls);
+
+    return (a > b) ? a : b;
+}</pre>
+                </div>
+                <ul>
+                  <li><strong>caz de baza</strong>: un singur element</li>
+                  <li><strong>divide</strong>: imparti intervalul in doua</li>
+                  <li><strong>combina</strong>: iei maximul dintre cele doua rezultate</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>Exemplu - cautare binara <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <pre>int cauta_binar(float *v, int li, int ls, float k) {
+    int mij;
+
+    if (li > ls) return -1;
+
+    mij = (li + ls) / 2;
+    if (v[mij] == k) return mij;
+    if (v[mij] > k) return cauta_binar(v, li, mij - 1, k);
+    return cauta_binar(v, mij + 1, ls, k);
+}</pre>
+                </div>
+                <div class="warn">
+                  Cautarea binara merge doar in <strong>vector sortat</strong>. Daca vectorul nu este ordonat, nu folosesti aceasta metoda.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Exemplu - metoda bisectiei <span>+</span></summary>
+              <div class="details-body">
+                <p>
+                  Ideea este sa cauti o solutie intr-un interval [x0, x1], apoi sa il injumatatesti repetat pana ajungi suficient de aproape de solutie.
+                </p>
+                <div class="tip">
+                  Pentru examen nu trebuie neaparat sa retii tot codul functiei de bisectie, dar trebuie sa intelegi ideea: <strong>tai intervalul in doua</strong> si alegi jumatatea buna.
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="memory-grid" style="margin-top: 18px;">
+            <div class="memory-card">
+              <strong>Formula de memorare</strong>
+              Divide = impart. Impera = rezolv. Combina = reunesc.
+            </div>
+            <div class="memory-card">
+              <strong>Semn clar ca e Divide et Impera</strong>
+              Problema se sparge in subprobleme de acelasi tip, mai mici, si exista o etapa clara de combinare.
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="c7">
+          <div class="section-header">
+            <div>
+              <span class="tag">Curs 6</span>
+              <h3>Sortari si idee de complexitate</h3>
+              <p>
+                Pentru test, cel mai important este sa intelegi ideea fiecarei metode, daca este recursiva sau nu,
+                daca foloseste memorie suplimentara si cum ai descrie-o in cuvinte simple.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metoda</th>
+                  <th>Ideea pe scurt</th>
+                  <th>Tip</th>
+                  <th>Ce sa retii</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Interclasare / Merge sort</strong></td>
+                  <td>Imparte vectorul in doua jumatati, le sorteaza separat, apoi le interclaseaza.</td>
+                  <td>Divide et Impera</td>
+                  <td>Foarte clasic. Stabil. Foloseste vector auxiliar.</td>
+                </tr>
+                <tr>
+                  <td><strong>Quick sort</strong></td>
+                  <td>Alege un pivot, pune elementele mai mici in stanga si mai mari in dreapta, apoi sorteaza recursiv.</td>
+                  <td>Divide et Impera</td>
+                  <td>Foarte rapid in medie. Important: etapa de partitionare.</td>
+                </tr>
+                <tr>
+                  <td><strong>Shell sort</strong></td>
+                  <td>Face mai multe "aproape-sortari" cu pasi mari, apoi pasi din ce in ce mai mici.</td>
+                  <td>Iterativ</td>
+                  <td>Generalizare a insertiei. Nu foloseste recursie.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sortare prin numarare</strong></td>
+                  <td>Pentru fiecare element calculeaza cate elemente sunt mai mici decat el.</td>
+                  <td>Cu vectori auxiliari</td>
+                  <td>Ideea cheie este pozitia finala a fiecarui element.</td>
+                </tr>
+                <tr>
+                  <td><strong>Radix sort</strong></td>
+                  <td>Sorteaza pe cifre, de la cifra cea mai putin semnificativa spre cea mai semnificativa.</td>
+                  <td>Sortare speciala</td>
+                  <td>Buna pentru numere/intregi cu mai multe cifre.</td>
+                </tr>
+                <tr>
+                  <td><strong>Heap sort</strong></td>
+                  <td>Construieste un heap max, apoi extrage repetat maximul.</td>
+                  <td>Structura heap</td>
+                  <td>Important: conceptul de heap si functia de rearanjare.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="accordion" style="margin-top: 18px;">
+            <details open>
+              <summary>Merge sort - cum il explici usor <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <pre>void sortare(float v[], int ls, int ld) {
+    int m;
+    if (ld - ls > 0) {
+        m = (ld + ls) / 2;
+        sortare(v, ls, m);
+        sortare(v, m + 1, ld);
+        interclasare(v, ls, m, ld);
+    }
+}</pre>
+                </div>
+                <p>
+                  Explicatie de spus la test: vectorul se imparte in doua jumatati pana ajung la bucati de cate un element,
+                  apoi jumatatile sunt reunite in ordine crescatoare prin interclasare.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Quick sort - ideea de pivot <span>+</span></summary>
+              <div class="details-body">
+                <div class="code">
+                  <pre>void qsort(double* x, int p, int u) {
+    int i;
+    if (p < u) {
+        i = pozitionare(x, p, u);
+        qsort(x, p, i - 1);
+        qsort(x, i + 1, u);
+    }
+}</pre>
+                </div>
+                <p>
+                  Cuvantul-cheie este <strong>pivot</strong>. Dupa partitionare, pivotul ajunge pe pozitia lui corecta.
+                </p>
+                <div class="warn">Daca te intreaba avantajul randomizarii: evita cazurile foarte proaste de impartire.</div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Simplificare despre complexitate <span>+</span></summary>
+              <div class="details-body">
+                <ul>
+                  <li><strong>O(n)</strong> = timp liniar, creste proportional cu numarul de elemente</li>
+                  <li><strong>O(n log n)</strong> = foarte bun pentru sortare generala</li>
+                  <li><strong>O(n²)</strong> = mai lent pe date multe</li>
+                </ul>
+                <div class="tip">Pentru test e suficient sa stii intuitiv: O(n log n) este mai bun decat O(n²).</div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section" id="flashcards">
+          <div class="section-header">
+            <div>
+              <span class="tag">Invatare rapida</span>
+              <h3>Flashcards</h3>
+              <p>Apasa pe card ca sa vezi raspunsul. Astea sunt bune pentru repetare de 5-10 minute.</p>
+            </div>
+          </div>
+
+          <div class="flashcards-grid">
+            <article class="flashcard">
+              <h4>Ce face <code>fopen</code>?</h4>
+              <button class="btn secondary flash-toggle">Vezi raspuns</button>
+              <div class="flashcard-answer">Deschide un fisier si intoarce un pointer de tip <code>FILE*</code> sau <code>NULL</code> la eroare.</div>
+            </article>
+            <article class="flashcard">
+              <h4>Ce mod folosesti pentru citire binara?</h4>
+              <button class="btn secondary flash-toggle">Vezi raspuns</button>
+              <div class="flashcard-answer"><code>"rb"</code></div>
+            </article>
+            <article class="flashcard">
+              <h4>Care e diferenta intre text si binar?</h4>
+              <button class="btn secondary flash-toggle">Vezi raspuns</button>
+              <div class="flashcard-answer">Text = cu conversie ASCII, usor de citit. Binar = direct din memorie, mai rapid.</div>
+            </article>
+            <article class="flashcard">
+              <h4>Ce inseamna caz de baza?</h4>
+              <button class="btn secondary flash-toggle">Vezi raspuns</button>
+              <div class="flashcard-answer">Conditia in care functia recursiva nu se mai autoapeleaza si poate da raspunsul direct.</div>
+            </article>
+            <article class="flashcard">
+              <h4>Ce inseamna Divide et Impera?</h4>
+              <button class="btn secondary flash-toggle">Vezi raspuns</button>
+              <div class="flashcard-answer">Impart problema in subprobleme mai mici, le rezolv si apoi combin rezultatele.</div>
+            </article>
+            <article class="flashcard">
+              <h4>Cand merge cautarea binara?</h4>
+              <button class="btn secondary flash-toggle">Vezi raspuns</button>
+              <div class="flashcard-answer">Numai pe un vector sortat.</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="exercitii">
+          <div class="section-header">
+            <div>
+              <span class="tag">Antrenament</span>
+              <h3>Exercitii rezolvate schematic</h3>
+              <p>Le-am pus in stil "pas cu pas", ca sa vezi clar cum gandesti rezolvarea.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h4>Exercitiu 1 - numarul elementelor negative dintr-un vector</h4>
+              <div class="exercise-step"><strong>Idee:</strong> daca vectorul are 0 elemente, raspunsul este 0.</div>
+              <div class="exercise-step"><strong>Pas recursiv:</strong> verific ultimul element si adaug 1 daca este negativ.</div>
+              <div class="code" style="margin-top: 12px;"><pre>int nr_negative(float v[], int n) {
+    if (n == 0) return 0;
+    return (v[n - 1] < 0) + nr_negative(v, n - 1);
+}</pre></div>
+            </article>
+
+            <article class="card">
+              <h4>Exercitiu 2 - CMMDC dintre doua numere</h4>
+              <div class="exercise-step"><strong>Idee:</strong> folosesti algoritmul lui Euclid.</div>
+              <div class="exercise-step"><strong>Caz de baza:</strong> daca b este 0, raspunsul este a.</div>
+              <div class="code" style="margin-top: 12px;"><pre>int cmmdc(int a, int b) {
+    if (b == 0) return a;
+    return cmmdc(b, a % b);
+}</pre></div>
+            </article>
+
+            <article class="card">
+              <h4>Exercitiu 3 - cautare binara</h4>
+              <div class="exercise-step"><strong>Important:</strong> vectorul trebuie sa fie sortat.</div>
+              <div class="exercise-step"><strong>Idee:</strong> compari cu mijlocul si elimini jumatate din interval.</div>
+              <div class="code" style="margin-top: 12px;"><pre>int cb(int v[], int st, int dr, int x) {
+    int m;
+    if (st > dr) return -1;
+    m = (st + dr) / 2;
+    if (v[m] == x) return m;
+    if (x < v[m]) return cb(v, st, m - 1, x);
+    return cb(v, m + 1, dr, x);
+}</pre></div>
+            </article>
+
+            <article class="card">
+              <h4>Exercitiu 4 - maximul prin Divide et Impera</h4>
+              <div class="exercise-step"><strong>Idee:</strong> spargi vectorul in doua si iei maximul dintre maximele partiale.</div>
+              <div class="code" style="margin-top: 12px;"><pre>int maxv(int v[], int st, int dr) {
+    int m, a, b;
+    if (st == dr) return v[st];
+    m = (st + dr) / 2;
+    a = maxv(v, st, m);
+    b = maxv(v, m + 1, dr);
+    return a > b ? a : b;
+}</pre></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="quiz" id="quiz">
+          <div class="section-header">
+            <div>
+              <span class="tag">Recapitulare rapida</span>
+              <h3>Intrebari scurte pentru test</h3>
+              <p>Apasa pe buton si verifica daca poti raspunde singur inainte sa vezi raspunsul.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="quiz-item">
+              <h4>1. Ce face fopen?</h4>
+              <button class="btn secondary reveal">Arata raspunsul</button>
+              <div class="answer">Deschide un fisier extern si il asociaza cu un flux intern de tip <strong>FILE*</strong>. Primeste numele fisierului si modul de deschidere.</div>
+            </article>
+
+            <article class="quiz-item">
+              <h4>2. Ce diferenta este intre fprintf si fwrite?</h4>
+              <button class="btn secondary reveal">Arata raspunsul</button>
+              <div class="answer"><strong>fprintf</strong> scrie text formatat cu conversie. <strong>fwrite</strong> scrie binar, direct octetii din memorie.</div>
+            </article>
+
+            <article class="quiz-item">
+              <h4>3. Ce inseamna stergere simulata?</h4>
+              <button class="btn secondary reveal">Arata raspunsul</button>
+              <div class="answer">Copiezi toate articolele pe care vrei sa le pastrezi intr-un fisier nou, apoi stergi fisierul vechi si il redenumesti pe cel nou.</div>
+            </article>
+
+            <article class="quiz-item">
+              <h4>4. Care sunt cele 2 parti obligatorii ale unei functii recursive?</h4>
+              <button class="btn secondary reveal">Arata raspunsul</button>
+              <div class="answer">Cazul de baza (conditia de oprire) si formula recursiva (apelul pe o problema mai mica).</div>
+            </article>
+
+            <article class="quiz-item">
+              <h4>5. Cand poti folosi cautarea binara?</h4>
+              <button class="btn secondary reveal">Arata raspunsul</button>
+              <div class="answer">Doar cand vectorul este deja sortat.</div>
+            </article>
+
+            <article class="quiz-item">
+              <h4>6. Cum retii organizarea indexata?</h4>
+              <button class="btn secondary reveal">Arata raspunsul</button>
+              <div class="answer">Ai o harta si un depozit: indexul spune unde este articolul in fisierul de date.</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="share">
+          <div class="section-header">
+            <div>
+              <span class="tag">Distribuire</span>
+              <h3>Cum dai acces si altor persoane la HTML</h3>
+              <p>Ai mai multe variante, de la foarte simplu la public pe internet.</p>
+            </div>
+          </div>
+
+          <div class="share-list">
+            <div class="share-item">
+              <strong>Varianta 1 - trimiti fisierul direct</strong>
+              Cel mai simplu: trimiti fisierul <code>atp-ghid.html</code> pe WhatsApp, Telegram, email sau AirDrop. Cealalta persoana doar da dublu click pe fisier si se deschide in browser.
+            </div>
+            <div class="share-item">
+              <strong>Varianta 2 - il pui pe Google Drive / Dropbox</strong>
+              Urca fisierul in Drive, apoi dai <em>Share</em> si trimiti linkul. Persoana il poate descarca si deschide local.
+            </div>
+            <div class="share-item">
+              <strong>Varianta 3 - il publici pe GitHub Pages</strong>
+              Creezi un repository, urci fisierul ca <code>index.html</code>, activezi GitHub Pages si obtii un link public. Asta este cea mai buna varianta daca vrei sa il vada oricine din browser, fara download.
+            </div>
+            <div class="share-item">
+              <strong>Varianta 4 - Netlify Drop</strong>
+              Intri pe <code>app.netlify.com/drop</code> si tragi fisierul HTML acolo. Primesti imediat un link public, foarte simplu.
+            </div>
+          </div>
+
+          <div class="tip">
+            Daca vrei, in pasul urmator iti pot pregati eu varianta ideala pentru publicare: un folder minim cu <code>index.html</code> ca sa-l poti pune direct pe GitHub Pages sau Netlify.
+          </div>
+        </section>
+
+        <section class="checklist" id="checklist">
+          <div class="section-header">
+            <div>
+              <span class="tag">Plan de invatare</span>
+              <h3>Ce sa stii clar pana marti</h3>
+              <p>Bifeaza dupa ce chiar poti explica cu voce tare. Progresul se salveaza in browser.</p>
+            </div>
+          </div>
+
+          <div class="checklist-list">
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu sa declar un fisier</strong>Pot scrie fara ajutor: <code>FILE *f;</code></span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu modurile de baza</strong>Pot spune diferenta intre "r", "w", "a", "rb", "wb".</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu ce fac fopen, fclose, fprintf, fscanf, fread, fwrite</strong>Pot spune pe scurt ce primesc si ce fac.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu diferenta text vs binar</strong>Pot spune cand aleg unul sau altul.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu cum se modifica un articol in fisier secvential</strong>Parcurgere, gasire, <code>fseek</code>, rescriere.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu ce este cheia relativa</strong>Pot explica formula <code>nr_relativ = cheie - inceput_domeniu</code>.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu rolul indicatorului de stare</strong>Pot spune de ce exista articole valide si spatii libere.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu ideea organizarii indexate</strong>Pot explica index + date si acces direct dupa cheie.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu structura unei functii recursive</strong>Pot construi singur un factorial si o suma de vector.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu modelul Divide et Impera</strong>Pot spune: impart, rezolv recursiv, combin.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Stiu macar 2 metode de sortare</strong>Pot explica simplu merge sort si quick sort.</span></label>
+            <label class="check"><input type="checkbox" class="study-check" /> <span><strong>Pot rezolva singur 2 exercitii</strong>Unul cu fisiere si unul cu recursivitate / cautare binara.</span></label>
+          </div>
+
+          <div class="tip">
+            Cel mai bun mod de invatare pentru test: deschide o sectiune, citeste, apoi inchide si spune cu voce tare ce ai inteles fara sa te uiti.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button class="floating-top" id="toTop" title="Sus">↑</button>
+
+    <script>
+      const checks = Array.from(document.querySelectorAll('.study-check'));
+      const progressFill = document.getElementById('progressFill');
+      const progressLabel = document.getElementById('progressLabel');
+      const storageKey = 'atp-study-progress-v1';
+
+      function updateProgress() {
+        const done = checks.filter((check) => check.checked).length;
+        const total = checks.length || 1;
+        const percent = Math.round((done / total) * 100);
+        progressFill.style.width = percent + '%';
+        progressLabel.textContent = percent + '%';
+        localStorage.setItem(storageKey, JSON.stringify(checks.map((check) => check.checked)));
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        checks.forEach((check, index) => {
+          check.checked = Boolean(saved[index]);
+          check.addEventListener('change', updateProgress);
+        });
+      } catch (error) {
+        checks.forEach((check) => check.addEventListener('change', updateProgress));
+      }
+      updateProgress();
+
+      const quizButtons = document.querySelectorAll('.reveal');
+      quizButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.quiz-item');
+          card.classList.toggle('open');
+          button.textContent = card.classList.contains('open') ? 'Ascunde raspunsul' : 'Arata raspunsul';
+        });
+      });
+
+      const flashButtons = document.querySelectorAll('.flash-toggle');
+      flashButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.flashcard');
+          card.classList.toggle('open');
+          button.textContent = card.classList.contains('open') ? 'Ascunde raspuns' : 'Vezi raspuns';
+        });
+      });
+
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      const navLinks = Array.from(document.querySelectorAll('#nav a'));
+
+      function setActiveLink() {
+        const scrollY = window.scrollY + 120;
+        let currentId = sections[0]?.id;
+        sections.forEach((section) => {
+          if (scrollY >= section.offsetTop) currentId = section.id;
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', setActiveLink);
+      setActiveLink();
+
+      document.getElementById('toTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+  </body>
+</html>
